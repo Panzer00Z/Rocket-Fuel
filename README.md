@@ -4,7 +4,7 @@
 
 **A dual-cell Li-ion charging board with USB-C input, a 5 V power breakout and a USB data breakout.**
 
-<p><img src="https://img.shields.io/badge/Complete%20-%20PCB%20fabricated%20and%20assembled-1a7f37" alt="Complete - PCB fabricated and assembled" height="20"> &nbsp; <img src="https://img.shields.io/badge/Little%20Project-0969da" alt="Little Project" height="20"></p>
+<p><img src="https://img.shields.io/badge/Complete%20-%20PCB%20fabricated%20and%20assembled-1a7f37" alt="Complete - PCB fabricated and assembled" height="20"></p>
 
 <p><img src="https://img.shields.io/badge/KiCad-0969da" alt="KiCad" height="20"> <img src="https://img.shields.io/badge/Li-ion%20Charging-0969da" alt="Li-ion Charging" height="20"> <img src="https://img.shields.io/badge/USB-C-0969da" alt="USB-C" height="20"> <img src="https://img.shields.io/badge/Power%20Management-0969da" alt="Power Management" height="20"> <img src="https://img.shields.io/badge/PCB%20Design-0969da" alt="PCB Design" height="20"></p>
 
@@ -18,7 +18,7 @@
 
 |  |  |
 |---|---|
-| **Category** | Little Project &middot; Custom PCB and power management |
+| **Focus** | Custom PCB and power management |
 | **Started** | October 2021 |
 | **Status** | Complete - PCB fabricated and assembled |
 | **Core hardware** | MCP73113 charge controller, PAM2401 boost converter, MAX6775 battery monitor, USB-C, dual Li-ion connectors |
