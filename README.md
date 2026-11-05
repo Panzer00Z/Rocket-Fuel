@@ -111,7 +111,7 @@ Design files, the fabricated boards arriving, assembly and inspection.
 
 ### Results
 
-**What worked**
+**What went well**
 
 - The design went from schematic to fabrication with no board spins in between, which is unusual and was down to checking the footprint library before committing.
 - Having the Digi-Key BOM in hand meant every part was orderable and no substitutions had to be made at assembly time.
@@ -119,7 +119,7 @@ Design files, the fabricated boards arriving, assembly and inspection.
 - The power path works: the board charges from USB-C and delivers a clean 5 V rail off the breakout pads.
 - The silkscreen artwork survived fabrication cleanly and reads well on the finished board.
 
-**What did not work**
+**What went wrong**
 
 - The first assembly pass had a handful of cold joints that only showed up under magnification.
 - Fitting the board meant working in a very tight space around the USB-C connector.
