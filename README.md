@@ -22,7 +22,7 @@
 | **Started** | October 2021 |
 | **Status** | Complete - PCB fabricated and assembled |
 | **Core hardware** | MCP73113 charge controller, PAM2401 boost converter, MAX6775 battery monitor, USB-C, dual Li-ion connectors |
-| **Design tools** | KiCad, PCB assembly, inspection with a magnifier |
+| **Design tools** | Autodesk EAGLE, KiCad, Ultra Librarian, DigiKey BOM tool, hand assembly, magnifier inspection |
 | **Scope** | Schematic, PCB layout, BOM, fabrication and assembly |
 
 ## Overview
@@ -83,6 +83,20 @@ The BOM was pulled from Digi-Key so every line is a real, orderable part.
 | Slide switch | SPDT, 200 mA, 30 V | 1 |
 | Resistors | 0805: 100K x2, 750K x2, 5.11K x2, 150R x2, 1.15K, 1.82M, 1M, 3.2M | 12 |
 | M3 mounting hole | Board mounting | 4 |
+
+### Software and tools
+
+This is a board-design project end to end, from the original schematic through the layout to the fabrication data and the hand assembly.
+
+| Tool | Category | What it was used for |
+|---|---|---|
+| Autodesk EAGLE | EDA | The original schematic and board, later imported into KiCad - the rescue-symbol import in the project is the trail of that migration. |
+| KiCad - Eeschema and Pcbnew | EDA | Schematic capture and PCB layout for the power path: USB-C in, the charge controller, the cell monitor, the boost converter and the switching between the two cells. |
+| Ultra Librarian | EDA | Footprints and 3D models for the less common parts, so the physical outline of each package could be checked against the datasheet before layout. |
+| DigiKey BOM tool | Fabrication | The bill of materials pulled from DigiKey, so every line was a real, orderable part and no substitutions were needed at assembly time. |
+| Gerber, Excellon drill and SVG plotting | Fabrication | The fabrication set - Gerbers, drill files and drill maps for the fab, plus an SVG of every layer so the outline and the silkscreen artwork could be reviewed as drawings. |
+| Magnifier | Test and measurement | Inspecting the assembled board - several joints looked acceptable but were not properly wetted. |
+| Soldering station and hot air | Assembly | Hand assembly, including the DFN charge controller and the MXM battery monitor. |
 
 ### Build and testing
 
