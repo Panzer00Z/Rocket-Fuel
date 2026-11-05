@@ -83,19 +83,19 @@ Design files, the fabricated boards arriving, assembly and inspection.
 
 <table>
 <tr>
-<td width="3100%" align="center"><img src="photos/01-pcb-layout.png" width="93" alt="KiCad PCB layout showing the switch grid, the USB-C connector and the power section"><br><sub>PCB layout</sub></td>
-<td width="3100%" align="center"><img src="photos/02-schematic.png" width="93" alt="KiCad schematic with the power section, the microcontroller, the USB interface and the indicator LEDs"><br><sub>Schematic</sub></td>
-<td width="3100%" align="center"><img src="photos/03-front-silkscreen-render.png" width="93" alt="Render of the board's front face showing the rocket artwork and the project name"><br><sub>Front silkscreen</sub></td>
+<td width="33%" align="center"><img src="photos/01-pcb-layout.png" width="280" alt="KiCad PCB layout showing the switch grid, the USB-C connector and the power section"><br><sub>PCB layout</sub></td>
+<td width="33%" align="center"><img src="photos/02-schematic.png" width="280" alt="KiCad schematic with the power section, the microcontroller, the USB interface and the indicator LEDs"><br><sub>Schematic</sub></td>
+<td width="33%" align="center"><img src="photos/03-front-silkscreen-render.png" width="280" alt="Render of the board's front face showing the rocket artwork and the project name"><br><sub>Front silkscreen</sub></td>
 </tr>
 <tr>
-<td width="3100%" align="center"><img src="photos/04-back-silkscreen-render.png" width="93" alt="Render of the board's back face showing the component references and the power section layout"><br><sub>Back silkscreen</sub></td>
-<td width="3100%" align="center"><img src="photos/05-pcb-layout-two-layer.png" width="93" alt="KiCad PCB layout showing the copper layers and routing"><br><sub>PCB layout, layers</sub></td>
-<td width="3100%" align="center"><img src="photos/06-pcbs-in-the-tray-detail.jpg" width="93" alt="The fabricated boards in the tray, closer"><br><sub>Fabricated boards, detail</sub></td>
+<td width="33%" align="center"><img src="photos/04-back-silkscreen-render.png" width="280" alt="Render of the board's back face showing the component references and the power section layout"><br><sub>Back silkscreen</sub></td>
+<td width="33%" align="center"><img src="photos/05-pcb-layout-two-layer.png" width="280" alt="KiCad PCB layout showing the copper layers and routing"><br><sub>PCB layout, layers</sub></td>
+<td width="33%" align="center"><img src="photos/06-pcbs-in-the-tray-detail.jpg" width="280" alt="The fabricated boards in the tray, closer"><br><sub>Fabricated boards, detail</sub></td>
 </tr>
 <tr>
-<td width="3100%" align="center"><img src="photos/07-finished-boards-front-detail.jpg" width="93" alt="The finished boards showing the rocket silkscreen and the project name"><br><sub>Finished boards, front detail</sub></td>
-<td width="3100%" align="center"><img src="photos/08-finished-boards-component-detail.jpg" width="93" alt="The component side of the boards, closer"><br><sub>Component side, detail</sub></td>
-<td width="3100%" align="center"><img src="photos/09-fabrication-package-detail.jpg" width="93" alt="The fabrication package on the bench"><br><sub>Fabrication package, detail</sub></td>
+<td width="33%" align="center"><img src="photos/07-finished-boards-front-detail.jpg" width="280" alt="The finished boards showing the rocket silkscreen and the project name"><br><sub>Finished boards, front detail</sub></td>
+<td width="33%" align="center"><img src="photos/08-finished-boards-component-detail.jpg" width="280" alt="The component side of the boards, closer"><br><sub>Component side, detail</sub></td>
+<td width="33%" align="center"><img src="photos/09-fabrication-package-detail.jpg" width="280" alt="The fabrication package on the bench"><br><sub>Fabrication package, detail</sub></td>
 </tr>
 </table>
 </div>
@@ -131,23 +131,23 @@ Design files, the fabricated boards arriving, assembly and inspection.
 
 <table>
 <tr>
-<td width="3100%" align="center"><img src="photos/01-pcb-layout.png" width="93" alt="KiCad PCB layout showing the switch grid, the USB-C connector and the power section"><br><sub>PCB layout</sub></td>
-<td width="3100%" align="center"><img src="photos/02-schematic.png" width="93" alt="KiCad schematic with the power section, the microcontroller, the USB interface and the indicator LEDs"><br><sub>Schematic</sub></td>
-<td width="3100%" align="center"><img src="photos/03-front-silkscreen-render.png" width="93" alt="Render of the board's front face showing the rocket artwork and the project name"><br><sub>Front silkscreen</sub></td>
+<td width="33%" align="center"><img src="photos/01-pcb-layout.png" width="280" alt="KiCad PCB layout showing the switch grid, the USB-C connector and the power section"><br><sub>PCB layout</sub></td>
+<td width="33%" align="center"><img src="photos/02-schematic.png" width="280" alt="KiCad schematic with the power section, the microcontroller, the USB interface and the indicator LEDs"><br><sub>Schematic</sub></td>
+<td width="33%" align="center"><img src="photos/03-front-silkscreen-render.png" width="280" alt="Render of the board's front face showing the rocket artwork and the project name"><br><sub>Front silkscreen</sub></td>
 </tr>
 <tr>
-<td width="3100%" align="center"><img src="photos/04-back-silkscreen-render.png" width="93" alt="Render of the board's back face showing the component references and the power section layout"><br><sub>Back silkscreen</sub></td>
-<td width="3100%" align="center"><img src="photos/05-pcb-layout-two-layer.png" width="93" alt="KiCad PCB layout showing the copper layers and routing"><br><sub>PCB layout, layers</sub></td>
-<td width="3100%" align="center"><img src="photos/06-pcbs-in-the-tray-detail.jpg" width="93" alt="The fabricated boards in the tray, closer"><br><sub>Fabricated boards, detail</sub></td>
+<td width="33%" align="center"><img src="photos/04-back-silkscreen-render.png" width="280" alt="Render of the board's back face showing the component references and the power section layout"><br><sub>Back silkscreen</sub></td>
+<td width="33%" align="center"><img src="photos/05-pcb-layout-two-layer.png" width="280" alt="KiCad PCB layout showing the copper layers and routing"><br><sub>PCB layout, layers</sub></td>
+<td width="33%" align="center"><img src="photos/06-pcbs-in-the-tray-detail.jpg" width="280" alt="The fabricated boards in the tray, closer"><br><sub>Fabricated boards, detail</sub></td>
 </tr>
 <tr>
-<td width="3100%" align="center"><img src="photos/07-finished-boards-front-detail.jpg" width="93" alt="The finished boards showing the rocket silkscreen and the project name"><br><sub>Finished boards, front detail</sub></td>
-<td width="3100%" align="center"><img src="photos/08-finished-boards-component-detail.jpg" width="93" alt="The component side of the boards, closer"><br><sub>Component side, detail</sub></td>
-<td width="3100%" align="center"><img src="photos/09-fabrication-package-detail.jpg" width="93" alt="The fabrication package on the bench"><br><sub>Fabrication package, detail</sub></td>
+<td width="33%" align="center"><img src="photos/07-finished-boards-front-detail.jpg" width="280" alt="The finished boards showing the rocket silkscreen and the project name"><br><sub>Finished boards, front detail</sub></td>
+<td width="33%" align="center"><img src="photos/08-finished-boards-component-detail.jpg" width="280" alt="The component side of the boards, closer"><br><sub>Component side, detail</sub></td>
+<td width="33%" align="center"><img src="photos/09-fabrication-package-detail.jpg" width="280" alt="The fabrication package on the bench"><br><sub>Fabrication package, detail</sub></td>
 </tr>
 <tr>
-<td width="3100%" align="center"><img src="photos/10-solder-joint-inspection-detail.jpg" width="93" alt="The magnified view of the solder joints"><br><sub>Solder joints, magnified</sub></td>
-<td width="3100%" align="center"><img src="photos/11-assembled-board-in-hand.jpg" width="93" alt="The assembled board held in the hand, showing the populated USB-C connector and the microcontroller module"><br><sub>Assembled board</sub></td>
+<td width="33%" align="center"><img src="photos/10-solder-joint-inspection-detail.jpg" width="280" alt="The magnified view of the solder joints"><br><sub>Solder joints, magnified</sub></td>
+<td width="33%" align="center"><img src="photos/11-assembled-board-in-hand.jpg" width="280" alt="The assembled board held in the hand, showing the populated USB-C connector and the microcontroller module"><br><sub>Assembled board</sub></td>
 </tr>
 </table>
 </div>
