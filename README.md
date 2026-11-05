@@ -2,11 +2,11 @@
 
 # Rocket Fuel
 
-**A custom mechanical keyboard PCB with per-key indicators, USB-C and on-board Li-ion power.**
+**A dual-cell Li-ion charging board with USB-C input, a 5 V power breakout and a USB data breakout.**
 
-<p>![Complete%20-%20PCB%20fabricated%20and%20assembled](https://img.shields.io/badge/Complete%20-%20PCB%20fabricated%20and%20assembled-1a7f37) &nbsp; ![Little%20Project](https://img.shields.io/badge/Little%20Project-0969da)</p>
+<p><img src="https://img.shields.io/badge/Complete%20-%20PCB%20fabricated%20and%20assembled-1a7f37" alt="Complete - PCB fabricated and assembled" height="20"> &nbsp; <img src="https://img.shields.io/badge/Little%20Project-0969da" alt="Little Project" height="20"></p>
 
-<p>![KiCad](https://img.shields.io/badge/KiCad-0969da) ![Mechanical%20Keyboard](https://img.shields.io/badge/Mechanical%20Keyboard-0969da) ![USB-C](https://img.shields.io/badge/USB-C-0969da) ![Li-ion](https://img.shields.io/badge/Li-ion-0969da) ![PCB%20Design](https://img.shields.io/badge/PCB%20Design-0969da)</p>
+<p><img src="https://img.shields.io/badge/KiCad-0969da" alt="KiCad" height="20"> <img src="https://img.shields.io/badge/Li-ion%20Charging-0969da" alt="Li-ion Charging" height="20"> <img src="https://img.shields.io/badge/USB-C-0969da" alt="USB-C" height="20"> <img src="https://img.shields.io/badge/Power%20Management-0969da" alt="Power Management" height="20"> <img src="https://img.shields.io/badge/PCB%20Design-0969da" alt="PCB Design" height="20"></p>
 
 <img src="photos/12-finished-board-in-hand.jpg" width="880" alt="The finished board held up showing the rocket silkscreen and the project name">
 
@@ -18,31 +18,36 @@
 
 |  |  |
 |---|---|
-| **Category** | Little Project &middot; Custom PCB and input device |
+| **Category** | Little Project &middot; Custom PCB and power management |
 | **Started** | October 2021 |
 | **Status** | Complete - PCB fabricated and assembled |
-| **Core hardware** | Custom PCB, hot-swap switch sockets, USB-C, MCP73113 charger, PAM2401 boost |
+| **Core hardware** | MCP73113 charge controller, PAM2401 boost converter, MAX6775 battery monitor, USB-C, dual Li-ion connectors |
 | **Design tools** | KiCad, PCB assembly, inspection with a magnifier |
 | **Scope** | Schematic, PCB layout, BOM, fabrication and assembly |
 
 ## Overview
 
-Rocket Fuel is a custom mechanical keyboard PCB. It carries a grid of switch sockets driven from an ESP32 module, per-key red and green indicators, a USB-C connection, and a full on-board power path for a single Li-ion cell - charging over USB with an MCP73113, monitoring the cell with a MAX67755 and stepping the cell up to the rail the electronics need with a PAM2401 boost converter.
+Rocket Fuel is a custom charging board. It takes two Li-ion cells on two Molex connectors, charges them from a single USB-C input, and breaks the results out: a 5 V power output and the USB data lines, so the board can sit in the middle of a USB-C connection and act as a power source rather than a sink.
 
-The board was designed in KiCad, sent out for fabrication, and then assembled and inspected at component level with a magnifier. The distinctive part of the board is the silkscreen: a rocket on the front with the project name, and a full component reference layout on the back.
+The power path is the whole design. An MCP73113 runs the charge cycle, a MAX6775XKA+ watches the cell, a PAM2401 boosts the cell voltage up to the 5 V rail, and a DMG9926 MOSFET with two Schottky diodes does the switching between the paths. A slide switch gives a hardware mode select.
+
+The board was designed in KiCad, sent out for fabrication, and then assembled and inspected at component level with a magnifier. The distinctive part is the silkscreen: a rocket on the front with the project name, and a full component reference layout on the back.
 
 ### Goals
 
-- Design and fabricate a complete custom keyboard PCB from scratch.
-- Provide per-key indication without dedicating a microcontroller pin to each key.
-- Run the board from a single Li-ion cell while still charging over USB-C.
+- Charge two Li-ion cells from a single USB-C input.
+- Break out a clean 5 V supply so the board can power something else.
+- Break out the USB data lines so the board can sit in the middle of a USB-C connection.
+- Report the charge state on the board itself, with a charge LED and a power LED.
 - Get a board home from the fab that actually works when it arrives.
 
 ### Planning and design
 
-The power path was designed first, because it constrains the layout the most. USB-C in, charge and monitor the cell, boost the cell voltage up to the rail the rest of the board needs, and feed everything from one regulated rail.
+The power path was designed first, because it constrains the layout the most: USB-C in, charge and monitor the cells, boost the cell voltage up to the rail the breakouts need, and feed everything from one regulated rail.
 
-The indicator LEDs are arranged in pairs and driven through the same shift-register chain that scans the switches, which keeps the whole indicator system off the microcontroller's pins.
+The two cell connectors sit at opposite ends of the board, so each cell's wiring is short and the two channels do not run alongside each other.
+
+The breakout signals come out on single test-point pads rather than on connectors, which keeps parts that would otherwise have to be fitted and then cut off.
 
 The board outline and the silkscreen were drawn together, because the artwork has to fit around the components rather than the other way round.
 
@@ -52,28 +57,32 @@ The BOM was pulled from Digi-Key so every line is a real, orderable part.
 
 | Decision | Reasoning |
 |---|---|
-| Full Li-ion power path on the keyboard board | A keyboard that runs off USB-C alone leaves the battery as an afterthought. Putting charging, monitoring and boost on the board makes it genuinely portable. |
+| Two separate cell connectors rather than one two-cell pack | Each cell can be fitted and removed on its own, and a two-cell pack does not have to be sourced to match. |
 | MCP73113 for charging | A proper single-cell charge controller with the safety features that a Li-ion cell needs. |
-| MAX67755 for cell monitoring | The firmware needs to know the cell state to warn before it drops out. |
-| PAM2401 boost converter | A Li-ion cell sits below the rail the indicators and the module need, so the voltage has to come up rather than down. |
-| Silkscreen artwork drawn on the board | A keyboard is a desk object that people look at. The board is designed to be seen. |
+| MAX6775XKA+ for cell monitoring | The state of the cell has to be known before the board drives anything from it. |
+| PAM2401 boost converter | A Li-ion cell sits below the 5 V rail the breakouts need, so the voltage has to come up rather than down. |
+| Break the signals out on test-point pads | A pad is enough to solder a wire to. A connector would have added cost and height for a signal that usually goes straight onto a wire. |
+| Silkscreen artwork drawn on the board | The board is an object people pick up and look at, so it was designed to be seen. |
 
 ### Key components
 
 | Component | Specification | Qty |
 |---|---|---|
-| Slide switches | SPDT, 200 mA, 30 V | 20 |
-| Red indicator LEDs | 0805 SMD, diffused | 25 |
-| Green indicator LEDs | 0805 SMD, diffused | 25 |
-| MCP73113 | Single-cell Li-ion charge controller, 10 DFN | 15 |
-| MAX67755 | Multi-chemistry battery monitor, SC70-5 | 10 |
-| PAM2401 | Adjustable 1 A boost converter, 8 MSOP | 15 |
-| USB4110-GF-A | USB-C receptacle, 24 pin, right angle | 20 |
-| DMG9926 | N-channel MOSFET, 20 V, 8 A, SOP-8L | 10 |
-| CMSH3-40MA | Schottky diode, 40 V, 3 A, SMA | 20 |
-| Inductor | 2.2 uH, 3 A, shielded | 10 |
-| PicoBlade cables | 2-pin, for the indicator and key wiring | 12 |
-| Resistors and capacitors | 0805 passives | as listed |
+| MCP73113-16SI/MF | Single-cell Li-ion charge controller, 10 DFN | 1 |
+| MAX6775XKA+ | Multi-chemistry battery monitor, MXM-M package | 1 |
+| PAM2401 | Adjustable 1 A boost converter, MSOP-8 | 1 |
+| DMG9926USD-13 | N-channel MOSFET, 20 V, 8 A, SOP-8L | 1 |
+| 22 uF ceramic capacitor | 0805, 6.3 V, X6S | 5 |
+| Schottky diode | 3 A / 40 V, SMA | 2 |
+| 0805 indicator LED | Charge and power indicators | 2 |
+| 2.2 uH inductor | 3 A, shielded | 1 |
+| USB-C receptacle | USB4110-GF-A, 24 pin, right angle | 1 |
+| 2-pin Molex connector | Li-ion cell connector | 2 |
+| Single-pad test point | Breakout pads for the 5 V rail, the USB data lines and the reference signals | 8 |
+| 2-pin header | Auxiliary connection | 1 |
+| Slide switch | SPDT, 200 mA, 30 V | 1 |
+| Resistors | 0805: 100K x2, 750K x2, 5.11K x2, 150R x2, 1.15K, 1.82M, 1M, 3.2M | 12 |
+| M3 mounting hole | Board mounting | 4 |
 
 ### Build and testing
 
@@ -83,13 +92,13 @@ Design files, the fabricated boards arriving, assembly and inspection.
 
 <table>
 <tr>
-<td width="33%" align="center"><img src="photos/01-pcb-layout.png" width="280" alt="KiCad PCB layout showing the switch grid, the USB-C connector and the power section"><br><sub>PCB layout</sub></td>
-<td width="33%" align="center"><img src="photos/02-schematic.png" width="280" alt="KiCad schematic with the power section, the microcontroller, the USB interface and the indicator LEDs"><br><sub>Schematic</sub></td>
+<td width="33%" align="center"><img src="photos/01-pcb-layout.png" width="280" alt="KiCad PCB layout of the charging board, with the USB-C connector, the two cell connectors and the power section"><br><sub>PCB layout</sub></td>
+<td width="33%" align="center"><img src="photos/02-schematic.png" width="280" alt="KiCad schematic of the power path: the USB-C input, the charge controller, the boost converter and the battery monitor"><br><sub>Schematic</sub></td>
 <td width="33%" align="center"><img src="photos/03-front-silkscreen-render.png" width="280" alt="Render of the board's front face showing the rocket artwork and the project name"><br><sub>Front silkscreen</sub></td>
 </tr>
 <tr>
 <td width="33%" align="center"><img src="photos/04-back-silkscreen-render.png" width="280" alt="Render of the board's back face showing the component references and the power section layout"><br><sub>Back silkscreen</sub></td>
-<td width="33%" align="center"><img src="photos/05-pcb-layout-two-layer.png" width="280" alt="KiCad PCB layout showing the copper layers and routing"><br><sub>PCB layout, layers</sub></td>
+<td width="33%" align="center"><img src="photos/05-pcb-layout-two-layer.png" width="280" alt="KiCad PCB layout showing the copper layers and the routing"><br><sub>PCB layout, layers</sub></td>
 <td width="33%" align="center"><img src="photos/06-pcbs-in-the-tray-detail.jpg" width="280" alt="The fabricated boards in the tray, closer"><br><sub>Fabricated boards, detail</sub></td>
 </tr>
 <tr>
@@ -107,23 +116,23 @@ Design files, the fabricated boards arriving, assembly and inspection.
 - The design went from schematic to fabrication with no board spins in between, which is unusual and was down to checking the footprint library before committing.
 - Having the Digi-Key BOM in hand meant every part was orderable and no substitutions had to be made at assembly time.
 - Inspecting the assembled board under a magnifier caught several joints that looked acceptable but were not properly wetted.
-- The on-board power path works: the board runs from its cell and charges from USB-C at the same time.
+- The power path works: the board charges from USB-C and delivers a clean 5 V rail off the breakout pads.
 - The silkscreen artwork survived fabrication cleanly and reads well on the finished board.
 
 **What did not work**
 
 - The first assembly pass had a handful of cold joints that only showed up under magnification.
-- Fitting the board with its indicator LEDs meant working in a very tight space around the USB-C connector.
+- Fitting the board meant working in a very tight space around the USB-C connector.
 - There is no case, so the USB-C connector is exposed to every sideways knock.
-- The key grid and the indicator grid are on the same board, so the board has to be sized for the keyboard layout rather than for the electronics.
+- The breakout pads are not all labelled, so working out which pad carries which signal still means following the board.
 
 **What I would change in the next iteration**
 
 - Add a case so the USB-C connector and the board edges are protected.
-- Move to a design with a mounted microcontroller module so the ESP32 can be replaced.
-- Consider splitting the power path onto a separate small board if the battery option proves troublesome.
-- Add per-key RGB rather than the current single-colour indicators.
-- Redesign around a smaller footprint once the electronics are settled.
+- Bring both cells to a single revision with a mode switch that does something more useful.
+- Add per-cell charge indication so it is obvious which cell is charging.
+- Move the USB data breakout onto a proper connector.
+- Publish a second revision with the test points replaced by headers.
 
 ### Full build gallery
 
@@ -131,13 +140,13 @@ Design files, the fabricated boards arriving, assembly and inspection.
 
 <table>
 <tr>
-<td width="33%" align="center"><img src="photos/01-pcb-layout.png" width="280" alt="KiCad PCB layout showing the switch grid, the USB-C connector and the power section"><br><sub>PCB layout</sub></td>
-<td width="33%" align="center"><img src="photos/02-schematic.png" width="280" alt="KiCad schematic with the power section, the microcontroller, the USB interface and the indicator LEDs"><br><sub>Schematic</sub></td>
+<td width="33%" align="center"><img src="photos/01-pcb-layout.png" width="280" alt="KiCad PCB layout of the charging board, with the USB-C connector, the two cell connectors and the power section"><br><sub>PCB layout</sub></td>
+<td width="33%" align="center"><img src="photos/02-schematic.png" width="280" alt="KiCad schematic of the power path: the USB-C input, the charge controller, the boost converter and the battery monitor"><br><sub>Schematic</sub></td>
 <td width="33%" align="center"><img src="photos/03-front-silkscreen-render.png" width="280" alt="Render of the board's front face showing the rocket artwork and the project name"><br><sub>Front silkscreen</sub></td>
 </tr>
 <tr>
 <td width="33%" align="center"><img src="photos/04-back-silkscreen-render.png" width="280" alt="Render of the board's back face showing the component references and the power section layout"><br><sub>Back silkscreen</sub></td>
-<td width="33%" align="center"><img src="photos/05-pcb-layout-two-layer.png" width="280" alt="KiCad PCB layout showing the copper layers and routing"><br><sub>PCB layout, layers</sub></td>
+<td width="33%" align="center"><img src="photos/05-pcb-layout-two-layer.png" width="280" alt="KiCad PCB layout showing the copper layers and the routing"><br><sub>PCB layout, layers</sub></td>
 <td width="33%" align="center"><img src="photos/06-pcbs-in-the-tray-detail.jpg" width="280" alt="The fabricated boards in the tray, closer"><br><sub>Fabricated boards, detail</sub></td>
 </tr>
 <tr>
@@ -147,7 +156,7 @@ Design files, the fabricated boards arriving, assembly and inspection.
 </tr>
 <tr>
 <td width="33%" align="center"><img src="photos/10-solder-joint-inspection-detail.jpg" width="280" alt="The magnified view of the solder joints"><br><sub>Solder joints, magnified</sub></td>
-<td width="33%" align="center"><img src="photos/11-assembled-board-in-hand.jpg" width="280" alt="The assembled board held in the hand, showing the populated USB-C connector and the microcontroller module"><br><sub>Assembled board</sub></td>
+<td width="33%" align="center"><img src="photos/11-assembled-board-in-hand.jpg" width="280" alt="The assembled board held in the hand, showing the populated USB-C connector and the power components"><br><sub>Assembled board</sub></td>
 </tr>
 </table>
 </div>
