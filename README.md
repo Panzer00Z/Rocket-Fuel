@@ -8,7 +8,7 @@
 
 <p><img src="https://img.shields.io/badge/KiCad-0969da" alt="KiCad" height="20"> <img src="https://img.shields.io/badge/Li-ion%20Charging-0969da" alt="Li-ion Charging" height="20"> <img src="https://img.shields.io/badge/USB-C-0969da" alt="USB-C" height="20"> <img src="https://img.shields.io/badge/Power%20Management-0969da" alt="Power Management" height="20"> <img src="https://img.shields.io/badge/PCB%20Design-0969da" alt="PCB Design" height="20"></p>
 
-<img src="photos/12-finished-board-in-hand.jpg" width="880" alt="The finished board held up showing the rocket silkscreen and the project name">
+<img src="photos/12-finished-board-in-hand.jpg" width="500" alt="The finished board held up showing the rocket silkscreen and the project name">
 
 </div>
 
@@ -116,7 +116,6 @@ Design files, the fabricated boards arriving, assembly and inspection.
 <td width="33%" align="center"><img src="photos/06-pcbs-in-the-tray-detail.jpg" width="280" alt="The fabricated boards in the tray, closer"><br><sub>Fabricated boards, detail</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/07-finished-boards-front-detail.jpg" width="280" alt="The finished boards showing the rocket silkscreen and the project name"><br><sub>Finished boards, front detail</sub></td>
 <td width="33%" align="center"><img src="photos/08-finished-boards-component-detail.jpg" width="280" alt="The component side of the boards, closer"><br><sub>Component side, detail</sub></td>
 <td width="33%" align="center"><img src="photos/09-fabrication-package-detail.jpg" width="280" alt="The fabrication package on the bench"><br><sub>Fabrication package, detail</sub></td>
 </tr>
@@ -164,7 +163,6 @@ Design files, the fabricated boards arriving, assembly and inspection.
 <td width="33%" align="center"><img src="photos/06-pcbs-in-the-tray-detail.jpg" width="280" alt="The fabricated boards in the tray, closer"><br><sub>Fabricated boards, detail</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><img src="photos/07-finished-boards-front-detail.jpg" width="280" alt="The finished boards showing the rocket silkscreen and the project name"><br><sub>Finished boards, front detail</sub></td>
 <td width="33%" align="center"><img src="photos/08-finished-boards-component-detail.jpg" width="280" alt="The component side of the boards, closer"><br><sub>Component side, detail</sub></td>
 <td width="33%" align="center"><img src="photos/09-fabrication-package-detail.jpg" width="280" alt="The fabrication package on the bench"><br><sub>Fabrication package, detail</sub></td>
 </tr>
